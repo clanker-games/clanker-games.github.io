@@ -7,6 +7,8 @@
     { "title": "Reclaimer", "repository": "msholmesdev/clanker-reclaimer" },
     { "title": "Corporate Chaos", "repository": "msholmesdev/corporate-chaos" },
     { "title": "FriendShipping IO", "repository": "msholmesdev/clanker-friendshipping" },
-    { "title": "Backwater", "repository": "msholmesdev/clanker-backwater" }
+    { "title": "Backwater", "repository": "msholmesdev/clanker-backwater" },
+    { "title": "Clanker Dino", "repository": "msholmesdev/clanker-dino" },
+    { "title": "Port", "repository": "msholmesdev/clanker-port" }
   ]
 }
