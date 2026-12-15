@@ -9,6 +9,7 @@
     { "title": "FriendShipping IO", "repository": "msholmesdev/clanker-friendshipping" },
     { "title": "Backwater", "repository": "msholmesdev/clanker-backwater" },
     { "title": "Clanker Dino", "repository": "msholmesdev/clanker-dino" },
-    { "title": "Port", "repository": "msholmesdev/clanker-port" }
+    { "title": "Port", "repository": "msholmesdev/clanker-port" },
+    { "title": "Clanker Wizards", "repository": "msholmesdev/clanker-wizards" }
   ]
 }
