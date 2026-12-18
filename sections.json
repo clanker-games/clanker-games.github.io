@@ -1,0 +1,14 @@
+{
+  "sections": [
+    {
+      "title": "Beta",
+      "about": "Further along: whole games, still being polished.",
+      "games": ["clanker-logger", "clanker-port", "clanker-wizards"]
+    },
+    {
+      "title": "Alpha",
+      "about": "Early: rough edges, and changing fast.",
+      "games": []
+    }
+  ]
+}

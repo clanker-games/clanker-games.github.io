@@ -11,6 +11,12 @@ The list of games made with the Clanker engine, and the page that plays them.
 - `catalog.json`: one line a game, its title and its repository on GitHub, and the
   repository the launcher's releases go to, which is this one. Adding a game is
   one more line.
+- `sections.json`: the headings the page shows the games under, Beta and Alpha,
+  each naming its games by their repositories' names. A game no heading names is
+  under the last, Alpha. It is not in `catalog.json`, which every launcher reads
+  and refuses a field it does not know.
+- `shots/NAME.png`: a picture of each game for its card on the page, NAME its
+  repository's name, 16:9 and 640x360 or larger.
 - `.github/workflows/page.yml`: builds the page from the newest release of each
   game and publishes it on GitHub Pages, on each push, once a day, and when
   `watch.yml` starts it.
@@ -19,6 +25,8 @@ The list of games made with the Clanker engine, and the page that plays them.
   is one.
 - `.github/workflows/launcher.yml`: builds the launcher for Windows, Linux and
   macOS and releases it here, run by hand with the release's tag.
+
+A game's releases are tagged `v0.N`, or `v0.N.M` for a fix of `v0.N` (A187).
 
 This repository releases nothing but the launcher: a launcher reads its newest
 release to say that a new one is out.
