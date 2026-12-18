@@ -4,7 +4,7 @@
 # new one is out.
 #
 # It belongs in the catalog's repository, beside catalog.json, as
-# .github/workflows/launcher.yml; the engine keeps it in crates/ship (A184).
+# .github/workflows/launcher.yml; the engine keeps it in crates/ship (A185).
 # The release is that repository's own, made by the workflow's own token, so
 # it is released by github-actions[bot] and no person's token is kept. The
 # repository must release nothing else, since a launcher reads its newest

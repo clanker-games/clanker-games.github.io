@@ -1,5 +1,5 @@
 # Looks every ten minutes for a release the page does not have yet, a game's
-# or the launcher's, and runs page.yml when there is one (A185 of the engine).
+# or the launcher's, and runs page.yml when there is one (A186 of the engine).
 # It belongs in the catalog's repository, beside page.yml, as
 # .github/workflows/watch.yml; the engine keeps it in crates/launcher-page.
 #
