@@ -10,6 +10,7 @@
     { "title": "Backwater", "repository": "msholmesdev/clanker-backwater" },
     { "title": "Clanker Dino", "repository": "msholmesdev/clanker-dino" },
     { "title": "Port", "repository": "msholmesdev/clanker-port" },
-    { "title": "Clanker Wizards", "repository": "msholmesdev/clanker-wizards" }
+    { "title": "Clanker Wizards", "repository": "msholmesdev/clanker-wizards" },
+    { "title": "Land Ho!", "repository": "msholmesdev/clanker-landho" }
   ]
 }
