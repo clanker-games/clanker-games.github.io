@@ -2,7 +2,7 @@
 
 The list of games made with the Clanker engine, and the page that plays them.
 
-- **Play in a browser:** <https://msholmesdev.github.io/clanker-games/>
+- **Play in a browser:** <https://clanker-games.github.io/>
 - **The launcher**, one desktop app that installs, updates and starts the games:
   the newest release of this repository.
 

@@ -1,16 +1,16 @@
 {
-  "launcher": "msholmesdev/clanker-games",
+  "launcher": "clanker-games/clanker-games.github.io",
   "games": [
-    { "title": "Claim Jumpers", "repository": "msholmesdev/clanker-rts" },
-    { "title": "Logger", "repository": "msholmesdev/clanker-logger" },
-    { "title": "Net Test", "repository": "msholmesdev/clanker-nettest" },
-    { "title": "Reclaimer", "repository": "msholmesdev/clanker-reclaimer" },
-    { "title": "Corporate Chaos", "repository": "msholmesdev/corporate-chaos" },
-    { "title": "FriendShipping IO", "repository": "msholmesdev/clanker-friendshipping" },
-    { "title": "Backwater", "repository": "msholmesdev/clanker-backwater" },
-    { "title": "Clanker Dino", "repository": "msholmesdev/clanker-dino" },
-    { "title": "Port", "repository": "msholmesdev/clanker-port" },
-    { "title": "Clanker Wizards", "repository": "msholmesdev/clanker-wizards" },
-    { "title": "Land Ho!", "repository": "msholmesdev/clanker-landho" }
+    { "title": "Claim Jumpers", "repository": "clanker-games/clanker-rts" },
+    { "title": "Logger", "repository": "clanker-games/clanker-logger" },
+    { "title": "Net Test", "repository": "clanker-games/clanker-nettest" },
+    { "title": "Reclaimer", "repository": "clanker-games/clanker-reclaimer" },
+    { "title": "Corporate Chaos", "repository": "clanker-games/corporate-chaos" },
+    { "title": "FriendShipping IO", "repository": "clanker-games/clanker-friendshipping" },
+    { "title": "Backwater", "repository": "clanker-games/clanker-backwater" },
+    { "title": "Clanker Dino", "repository": "clanker-games/clanker-dino" },
+    { "title": "Port", "repository": "clanker-games/clanker-port" },
+    { "title": "Clanker Wizards", "repository": "clanker-games/clanker-wizards" },
+    { "title": "Land Ho!", "repository": "clanker-games/clanker-landho" }
   ]
 }
