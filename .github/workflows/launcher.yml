@@ -1,0 +1,126 @@
+# Builds the launcher (A102) for Windows, Linux and macOS on Apple silicon
+# (A154) and releases it: the three zips and release.json, the tag and each
+# zip's SHA-256. A launcher of an older release reads that file to say that a
+# new one is out.
+#
+# It belongs in the catalog's repository, beside catalog.json, as
+# .github/workflows/launcher.yml; the engine keeps it in crates/ship (A184).
+# The release is that repository's own, made by the workflow's own token, so
+# it is released by github-actions[bot] and no person's token is kept. The
+# repository must release nothing else, since a launcher reads its newest
+# release, and catalog.json names it as "launcher".
+#
+# To release a launcher: tag the engine's commit launcher-vN and push the tag,
+# then run this by hand, from the Actions tab or with
+# `gh workflow run launcher.yml -R OWNER/NAME -f tag=launcher-vN`. It builds the
+# engine at that tag, with the tag and the address of this repository's
+# catalog.json built in.
+#
+# The Mac's bundle is signed ad hoc by `cargo ship`, not by an Apple developer
+# account, so a Mac asks once, in System Settings, Privacy & Security, "Open
+# Anyway". Macs with Intel processors are left out: one more name in the
+# matrix, macos-15-intel.
+#
+# In the catalog's repository, under Settings, Secrets and variables, Actions,
+# as page.yml has them:
+#
+# - Variables: ENGINE_REPOSITORY, the engine's repository as owner/name.
+# - Secrets: ENGINE_TOKEN, a token that can read the engine's repository, if
+#   that is private.
+name: launcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release's tag, launcher-vN, which is the engine's tag it is built from"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: The tag is a launcher's
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in
+            launcher-v*) ;;
+            *) echo "a launcher's tag is launcher-vN, not '$TAG'"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.ENGINE_REPOSITORY }}
+          ref: ${{ inputs.tag }}
+          token: ${{ secrets.ENGINE_TOKEN || github.token }}
+
+      - name: The sound and gamepad libraries, on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+
+      # The build is given the catalog and the tag, and is asked what it is
+      # before it is zipped. The catalog is this repository's catalog.json, as
+      # the raw host serves it.
+      - name: Ship the launcher
+        shell: bash
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          CATALOG="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$BRANCH/catalog.json"
+          cargo ship-launcher --tag "$TAG" --catalog "$CATALOG"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher-${{ matrix.os }}
+          path: out/ship-launcher/*.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      # What a launcher reads to know the newest launcher, at
+      # releases/latest/download/release.json, with no call to GitHub's API: the
+      # same file a game's release has.
+      - name: release.json, the tag and the SHA-256 of each zip
+        working-directory: dist
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          {
+            printf '{\n  "tag": "%s",\n  "files": [' "$TAG"
+            comma=""
+            for zip in *.zip; do
+              hash=$(sha256sum "$zip" | cut -d ' ' -f 1)
+              printf '%s\n    { "name": "%s", "sha256": "%s" }' "$comma" "$zip" "$hash"
+              comma=","
+            done
+            printf '\n  ]\n}\n'
+          } > release.json
+          cat release.json
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: >
+          gh release create "$TAG" dist/*.zip dist/release.json
+          --repo "$GITHUB_REPOSITORY" --title "Clanker $TAG"
+          --notes "The launcher: one app that installs, updates and starts the games. Download the zip for your system, unpack it and run it. On a Mac, move Clanker.app to Applications, open it, and when macOS will not, choose Open Anyway in System Settings, Privacy & Security."

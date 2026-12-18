@@ -1,0 +1,102 @@
+# Looks every ten minutes for a release the page does not have yet, a game's
+# or the launcher's, and runs page.yml when there is one (A185 of the engine).
+# It belongs in the catalog's repository, beside page.yml, as
+# .github/workflows/watch.yml; the engine keeps it in crates/launcher-page.
+#
+# It reads what the page reads: release.json of the newest release of each
+# repository catalog.json names, its tag and how many files it lists, against
+# page.json of the page that is up. A game's Mac zip, which is added to a
+# release after the rest (A163), is one more file, so it is seen too. Nothing
+# is built here, and a look that finds nothing new takes seconds.
+#
+# It asks nothing of a game: no token and no step in a game's own workflow.
+# The cost is the wait, up to ten minutes and what GitHub's schedule adds.
+#
+# One build at a time: while page.yml runs, nothing is started. A build that
+# failed is not tried again for an hour, so a release that cannot be put in
+# the page is one failed run an hour and not six.
+#
+# GitHub stops a schedule in a repository with no push for 60 days, and says so
+# by mail; a run by hand starts it again.
+name: watch
+
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  pages: read
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is a release newer than the page?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # "NAME TAG FILES" of a repository's newest release, nothing if it
+          # has none. A repository that was not reached ends the look: the
+          # next one asks again.
+          newest() {
+            local file code
+            file=$(mktemp)
+            code=$(curl -sSL -o "$file" -w '%{http_code}' \
+              "$GITHUB_SERVER_URL/$2/releases/latest/download/release.json" || true)
+            case "$code" in
+              200) jq -r --arg name "$1" '"\($name) \(.tag) \(.files | length)"' "$file" ;;
+              404) ;;
+              *) echo "$2 was not reached ($code)" >&2; return 1 ;;
+            esac
+          }
+
+          want=$(
+            jq -r '(.games[] | "\(.repository) \(.repository)"), (.launcher // empty | "launcher \(.)")' catalog.json |
+            while read -r name repository; do newest "$name" "$repository"; done | sort
+          ) || { echo "The next look asks again."; exit 0; }
+
+          # The page that is up, asked past any cache. With no page yet, or
+          # none that reads, every release is new.
+          page=$(gh api "repos/$GH_REPO/pages" --jq .html_url || true)
+          have=$(
+            curl -fsSL "${page}page.json?$(date +%s)" |
+            jq -r '
+              def line(name): "\(name) \(.tag) \((.downloads | length) + (if .web then 1 else 0 end))";
+              (.games[] | .repository as $name | .release // empty | line($name)),
+              (.launcher // empty | line("launcher"))' | sort || true
+          )
+
+          if [ "$want" = "$have" ]; then
+            echo "The page has every newest release."
+            exit 0
+          fi
+          echo "The page and the releases differ, the page's lines first:"
+          diff <(echo "$have") <(echo "$want") || true
+
+          last=$(gh run list --workflow page.yml --limit 1 --json status,conclusion,createdAt --jq '.[0] // {}')
+          status=$(jq -r '.status // "none"' <<<"$last")
+          conclusion=$(jq -r '.conclusion // ""' <<<"$last")
+          created=$(jq -r '.createdAt // ""' <<<"$last")
+          if [ "$status" != completed ] && [ "$status" != none ]; then
+            echo "The page is being built: nothing is started."
+            exit 0
+          fi
+          if [ "$conclusion" = failure ] && [ $(( $(date +%s) - $(date -d "$created" +%s) )) -lt 3600 ]; then
+            echo "The page's last build failed less than an hour ago: nothing is started."
+            exit 0
+          fi
+
+          gh workflow run page.yml --ref "$GITHUB_REF_NAME"
+          echo "page.yml is started."
