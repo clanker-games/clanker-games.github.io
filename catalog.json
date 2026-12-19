@@ -12,6 +12,7 @@
     { "title": "Port", "repository": "clanker-games/clanker-port" },
     { "title": "Clanker Wizards", "repository": "clanker-games/clanker-wizards" },
     { "title": "Land Ho!", "repository": "clanker-games/clanker-landho" },
-    { "title": "House Boat", "repository": "clanker-games/clanker-house-boat" }
+    { "title": "House Boat", "repository": "clanker-games/clanker-house-boat" },
+    { "title": "Clanker Naval", "repository": "clanker-games/clanker-naval" }
   ]
 }
