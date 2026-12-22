@@ -1,0 +1,18 @@
+{
+  "games": {
+    "clanker-logger": {"about": "Fell pines, cut them to length and haul them home to fill orders, on foot, by truck and by rail.", "players": "1", "color": "#23483d"},
+    "clanker-port": {"about": "Work every job on a small pier yourself, then hire, build and grow it into a container port.", "players": "1", "color": "#1d3f6e"},
+    "clanker-wizards": {"about": "Hold out against waves of zombies in a dark medieval land, choosing new spells between them.", "players": "1 to 4", "color": "#5a2a1b"},
+    "clanker-rts": {"about": "Hold claims for gold in the Old West, train squads and bring down your rivals' forts.", "players": "1 to 4", "color": "#6b4224"},
+    "clanker-nettest": {"about": "A plain test of how well two to four players' computers connect. Not much of a game.", "players": "2 to 4", "color": "#2d3a2b"},
+    "clanker-reclaimer": {"about": "Pilot a salvage sub, dig relics out of the silt and get them home before your air runs out.", "players": "1", "color": "#194f6b"},
+    "corporate-chaos": {"about": "A card game of rival bosses: hire staff, put them to work and be first to lead a guild.", "players": "2 to 6", "color": "#0d3a6e"},
+    "clanker-friendshipping": {"about": "Drive a truck around a busy city, picking up loads and delivering them for pay.", "players": "1 to 8", "color": "#5c4a52"},
+    "clanker-backwater": {"about": "Hunt hogs, gators and snakes in a southern swamp, where every new weapon gets you closer to them.", "players": "1", "color": "#33493a"},
+    "clanker-dino": {"about": "Hunt dinosaurs with spears, bait and traps, and give your village's hunters their orders.", "players": "1", "color": "#2c492d"},
+    "clanker-landho": {"about": "Stop landing planes on a carrier's deck with ropes, plunger guns and your own body.", "players": "1 to 6", "color": "#8a3a2a"},
+    "clanker-house-boat": {"about": "Drift down an endless river, hook what floats by, and build your boat wider and taller.", "players": "1", "color": "#1a4870"},
+    "clanker-naval": {"about": "Crew a ship of the line: take the helm, aim the guns by eye and keep her afloat.", "players": "1 to 4", "color": "#1d5274"},
+    "clanker-mural": {"about": "Paint one big board of tiles with your friends, over as many evenings as you like.", "players": "1 to 8", "color": "#2b4aa8"}
+  }
+}

@@ -15,6 +15,9 @@ The list of games made with the Clanker engine, and the page that plays them.
   each naming its games by their repositories' names. A game no heading names is
   under the last, Alpha. It is not in `catalog.json`, which every launcher reads
   and refuses a field it does not know.
+- `about.json`: a sentence on each game, how many play it, and the color its picture
+  stands on, by its repository's name. The desktop launcher shows them. A game with
+  no line here is listed without them.
 - `shots/NAME.png`: a picture of each game for its card on the page, NAME its
   repository's name, 16:9 and 640x360 or larger.
 - `.github/workflows/page.yml`: builds the page from the newest release of each
