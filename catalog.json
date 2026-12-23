@@ -14,6 +14,7 @@
     { "title": "Land Ho!", "repository": "clanker-games/clanker-landho" },
     { "title": "House Boat", "repository": "clanker-games/clanker-house-boat" },
     { "title": "Clanker Naval", "repository": "clanker-games/clanker-naval" },
-    { "title": "Mural", "repository": "clanker-games/clanker-mural" }
+    { "title": "Mural", "repository": "clanker-games/clanker-mural" },
+    { "title": "Abyss Miner", "repository": "clanker-games/clanker-abyss" }
   ]
 }
