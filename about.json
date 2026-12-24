@@ -15,6 +15,7 @@
     "clanker-naval": {"about": "Crew a ship of the line: take the helm, aim the guns by eye and keep her afloat.", "players": "1 to 4", "color": "#1d5274"},
     "clanker-mural": {"about": "Paint one big board of tiles with your friends, over as many evenings as you like.", "players": "1 to 8", "color": "#2b4aa8"},
     "clanker-abyss": {"about": "Dive from your boat for ore and salvage, fight what the noise calls, and buy your way down to the trench.", "players": "1 to 4", "color": "#12505e"},
-    "clanker-atv": {"about": "Drive a quad, a dirt bike, a buggy or a truck around a desert basin of jumps, canyons and a loop.", "players": "1 to 6", "color": "#8a4a26"}
+    "clanker-atv": {"about": "Drive a quad, a dirt bike, a buggy or a truck around a desert basin of jumps, canyons and a loop.", "players": "1 to 6", "color": "#8a4a26"},
+    "clanker-parkour": {"about": "Run, climb, vault and swing over an island of rooftops, cliffs and playgrounds with your friends.", "players": "1 to 4", "color": "#2f6f78"}
   }
 }

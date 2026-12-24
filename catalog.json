@@ -16,6 +16,7 @@
     { "title": "Clanker Naval", "repository": "clanker-games/clanker-naval" },
     { "title": "Mural", "repository": "clanker-games/clanker-mural" },
     { "title": "Abyss Miner", "repository": "clanker-games/clanker-abyss" },
-    { "title": "Clanker ATV", "repository": "clanker-games/clanker-atv" }
+    { "title": "Clanker ATV", "repository": "clanker-games/clanker-atv" },
+    { "title": "Clanker Parkour", "repository": "clanker-games/clanker-parkour" }
   ]
 }
