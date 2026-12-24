@@ -8,17 +8,17 @@
     { "title": "Corporate Chaos", "repository": "clanker-games/corporate-chaos" },
     { "title": "FriendShipping IO", "repository": "clanker-games/clanker-friendshipping" },
     { "title": "Backwater", "repository": "clanker-games/clanker-backwater" },
-    { "title": "Clanker Dino", "repository": "clanker-games/clanker-dino" },
+    { "title": "Dino", "repository": "clanker-games/clanker-dino" },
     { "title": "Port", "repository": "clanker-games/clanker-port" },
-    { "title": "Clanker Wizards", "repository": "clanker-games/clanker-wizards" },
+    { "title": "Wizards", "repository": "clanker-games/clanker-wizards" },
     { "title": "Land Ho!", "repository": "clanker-games/clanker-landho" },
     { "title": "House Boat", "repository": "clanker-games/clanker-house-boat" },
-    { "title": "Clanker Naval", "repository": "clanker-games/clanker-naval" },
+    { "title": "Naval", "repository": "clanker-games/clanker-naval" },
     { "title": "Mural", "repository": "clanker-games/clanker-mural" },
     { "title": "Abyss Miner", "repository": "clanker-games/clanker-abyss" },
-    { "title": "Clanker ATV", "repository": "clanker-games/clanker-atv" },
-    { "title": "Clanker Parkour", "repository": "clanker-games/clanker-parkour" },
-    { "title": "Clanker Traditions", "repository": "clanker-games/clanker-traditions" },
-    { "title": "Clanker Assassins", "repository": "clanker-games/clanker-assassins" }
+    { "title": "ATV", "repository": "clanker-games/clanker-atv" },
+    { "title": "Parkour", "repository": "clanker-games/clanker-parkour" },
+    { "title": "Traditions", "repository": "clanker-games/clanker-traditions" },
+    { "title": "Assassins", "repository": "clanker-games/clanker-assassins" }
   ]
 }
