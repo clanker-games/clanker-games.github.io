@@ -18,6 +18,7 @@
     { "title": "Abyss Miner", "repository": "clanker-games/clanker-abyss" },
     { "title": "Clanker ATV", "repository": "clanker-games/clanker-atv" },
     { "title": "Clanker Parkour", "repository": "clanker-games/clanker-parkour" },
-    { "title": "Clanker Traditions", "repository": "clanker-games/clanker-traditions" }
+    { "title": "Clanker Traditions", "repository": "clanker-games/clanker-traditions" },
+    { "title": "Clanker Assassins", "repository": "clanker-games/clanker-assassins" }
   ]
 }
