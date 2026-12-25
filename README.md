@@ -11,10 +11,10 @@ The list of games made with the Clanker engine, and the page that plays them.
 - `catalog.json`: one line a game, its title and its repository on GitHub, and the
   repository the launcher's releases go to, which is this one. Adding a game is
   one more line.
-- `sections.json`: the headings the page shows the games under, Beta and Alpha,
-  each naming its games by their repositories' names. A game no heading names is
-  under the last, Alpha. It is not in `catalog.json`, which every launcher reads
-  and refuses a field it does not know.
+- `sections.json`: the headings the page and the launcher show the games under,
+  Beta, Alpha and Pre-alpha, each naming its games by their repositories' names. A
+  game no heading names is under the last, Pre-alpha. It is not in `catalog.json`,
+  which every launcher reads and refuses a field it does not know.
 - `about.json`: a sentence on each game, how many play it, and the color its picture
   stands on, by its repository's name. The desktop launcher shows them. A game with
   no line here is listed without them.

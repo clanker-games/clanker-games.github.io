@@ -8,7 +8,30 @@
     {
       "title": "Alpha",
       "about": "Early: rough edges, and changing fast.",
-      "games": []
+      "games": [
+        "corporate-chaos",
+        "clanker-friendshipping",
+        "clanker-landho",
+        "clanker-house-boat",
+        "clanker-abyss",
+        "clanker-atv",
+        "clanker-parkour",
+        "clanker-assassins"
+      ]
+    },
+    {
+      "title": "Pre-alpha",
+      "about": "First tries: playable, with much still missing.",
+      "games": [
+        "clanker-rts",
+        "clanker-nettest",
+        "clanker-reclaimer",
+        "clanker-backwater",
+        "clanker-dino",
+        "clanker-naval",
+        "clanker-mural",
+        "clanker-traditions"
+      ]
     }
   ]
 }
