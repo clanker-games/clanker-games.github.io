@@ -1,7 +1,6 @@
 {
   "launcher": "clanker-games/clanker-games.github.io",
   "games": [
-    { "title": "Claim Jumpers", "repository": "clanker-games/clanker-rts" },
     { "title": "Logger", "repository": "clanker-games/clanker-logger" },
     { "title": "Net Test", "repository": "clanker-games/clanker-nettest" },
     { "title": "Reclaimer", "repository": "clanker-games/clanker-reclaimer" },
@@ -13,8 +12,6 @@
     { "title": "Wizards", "repository": "clanker-games/clanker-wizards" },
     { "title": "Land Ho!", "repository": "clanker-games/clanker-landho" },
     { "title": "House Boat", "repository": "clanker-games/clanker-house-boat" },
-    { "title": "Naval", "repository": "clanker-games/clanker-naval" },
-    { "title": "Mural", "repository": "clanker-games/clanker-mural" },
     { "title": "Abyss Miner", "repository": "clanker-games/clanker-abyss" },
     { "title": "ATV", "repository": "clanker-games/clanker-atv" },
     { "title": "Parkour", "repository": "clanker-games/clanker-parkour" },
