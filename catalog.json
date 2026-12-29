@@ -16,6 +16,7 @@
     { "title": "ATV", "repository": "clanker-games/clanker-atv" },
     { "title": "Parkour", "repository": "clanker-games/clanker-parkour" },
     { "title": "Traditions", "repository": "clanker-games/clanker-traditions" },
-    { "title": "Assassins", "repository": "clanker-games/clanker-assassins" }
+    { "title": "Assassins", "repository": "clanker-games/clanker-assassins" },
+    { "title": "Space Farmer", "repository": "clanker-games/clanker-space-farmer" }
   ]
 }
