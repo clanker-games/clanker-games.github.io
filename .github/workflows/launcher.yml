@@ -1,7 +1,8 @@
 # Builds the launcher (A102) for Windows, Linux and macOS on Apple silicon
-# (A154) and releases it: the three zips and release.json, the tag and each
-# zip's SHA-256. A launcher of an older release reads that file to say that a
-# new one is out.
+# (A154) and releases it: the three zips, release.json, the tag and each
+# zip's SHA-256, and NOTES.md, the launcher's release notes (A225). A launcher
+# of an older release reads the first to say that a new one is out, and its feed
+# shows the second.
 #
 # It belongs in the catalog's repository, beside catalog.json, as
 # .github/workflows/launcher.yml; the engine keeps it in crates/ship (A185).
@@ -10,8 +11,9 @@
 # repository must release nothing else, since a launcher reads its newest
 # release, and catalog.json names it as "launcher".
 #
-# To release a launcher: tag the engine's commit launcher-vN and push the tag,
-# then run this by hand, from the Actions tab or with
+# To release a launcher: make `# Next` of crates/launcher-app/NOTES.md the notes
+# of launcher-vN, tag the engine's commit launcher-vN and push the tag, then
+# run this by hand, from the Actions tab or with
 # `gh workflow run launcher.yml -R OWNER/NAME -f tag=launcher-vN`. It builds the
 # engine at that tag, with the tag and the address of this repository's
 # catalog.json built in.
@@ -85,6 +87,13 @@ jobs:
           name: launcher-${{ matrix.os }}
           path: out/ship-launcher/*.zip
 
+      # The same from each system, so one gives it.
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: launcher-notes
+          path: out/ship-launcher/NOTES.md
+
   release:
     needs: build
     runs-on: ubuntu-latest
@@ -121,6 +130,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: >
-          gh release create "$TAG" dist/*.zip dist/release.json
+          gh release create "$TAG" dist/*.zip dist/release.json dist/NOTES.md
           --repo "$GITHUB_REPOSITORY" --title "Clanker $TAG"
           --notes "The launcher: one app that installs, updates and starts the games. Download the zip for your system, unpack it and run it. On a Mac, move Clanker.app to Applications, open it, and when macOS will not, choose Open Anyway in System Settings, Privacy & Security."
