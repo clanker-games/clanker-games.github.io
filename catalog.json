@@ -3,11 +3,8 @@
   "games": [
     { "title": "Logger", "repository": "clanker-games/clanker-logger" },
     { "title": "Net Test", "repository": "clanker-games/clanker-nettest" },
-    { "title": "Reclaimer", "repository": "clanker-games/clanker-reclaimer" },
     { "title": "Corporate Chaos", "repository": "clanker-games/corporate-chaos" },
     { "title": "FriendShipping IO", "repository": "clanker-games/clanker-friendshipping" },
-    { "title": "Backwater", "repository": "clanker-games/clanker-backwater" },
-    { "title": "Dino", "repository": "clanker-games/clanker-dino" },
     { "title": "Port", "repository": "clanker-games/clanker-port" },
     { "title": "Wizards", "repository": "clanker-games/clanker-wizards" },
     { "title": "Land Ho!", "repository": "clanker-games/clanker-landho" },

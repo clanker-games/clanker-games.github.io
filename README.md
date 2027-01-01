@@ -19,7 +19,8 @@ The list of games made with the Clanker engine, and the page that plays them.
   stands on, by its repository's name. The desktop launcher shows them. A game with
   no line here is listed without them.
 - `shots/NAME.png`: a picture of each game for its card on the page, NAME its
-  repository's name, 16:9 and 640x360 or larger.
+  repository's name, 16:9 and 640x360 or larger. A game in testing that is not in
+  `catalog.json` may have one too: the launcher shows it to the game's testers.
 - `.github/workflows/page.yml`: builds the page from the newest release of each
   game and publishes it on GitHub Pages, on each push, once a day, and when
   `watch.yml` starts it.

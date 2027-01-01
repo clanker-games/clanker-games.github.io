@@ -16,8 +16,7 @@
         "clanker-abyss",
         "clanker-atv",
         "clanker-parkour",
-        "clanker-assassins",
-        "clanker-space-farmer"
+        "clanker-assassins"
       ]
     },
     {
@@ -25,10 +24,8 @@
       "about": "First tries: playable, with much still missing.",
       "games": [
         "clanker-nettest",
-        "clanker-reclaimer",
-        "clanker-backwater",
-        "clanker-dino",
-        "clanker-traditions"
+        "clanker-traditions",
+        "clanker-space-farmer"
       ]
     }
   ]
