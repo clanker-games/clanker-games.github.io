@@ -9,10 +9,7 @@
       "title": "Alpha",
       "about": "Early: rough edges, and changing fast.",
       "games": [
-        "corporate-chaos",
-        "clanker-friendshipping",
         "clanker-landho",
-        "clanker-house-boat",
         "clanker-abyss",
         "clanker-atv",
         "clanker-parkour",
@@ -25,7 +22,10 @@
       "games": [
         "clanker-nettest",
         "clanker-traditions",
-        "clanker-space-farmer"
+        "clanker-space-farmer",
+        "corporate-chaos",
+        "clanker-friendshipping",
+        "clanker-house-boat"
       ]
     }
   ]
